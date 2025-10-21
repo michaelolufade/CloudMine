@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="cloudmine-header">
+      <div onclick="goHome()" style="cursor: pointer">
+        <i class="fas fa-cloud"></i> CloudMine
+      </div>
+      <button
+        class="log-in-out-btn logout"
+        onclick="handleSignOut()"
+        style="display: none"
+      >
+        <i class="fas fa-sign-out-alt"></i> Log Out
+      </button>
+      <button
+        class="log-in-out-btn login"
+        onclick="showOnly('login-container')"
+      >
+        <i class="fas fa-sign-in-alt"></i> Log in
+      </button>
+    </div>
+    <div>
+      <p id="welcome">
+        Welcome to CloudMine! <br />
+        Browse the server, upload files, or download anything you need
+        <br />— Right from here.
+      </p>
+    </div>
+
+    <div id="options" style="margin: 20px">
+      <button onclick="showOnly('reg-container')">Register New User</button>
+    </div>
+
+    <div class="reg-container" style="display: none">
+      <form id="reg-form">
+        <h2>Register New User</h2>
+
+        <div class="input-group">
+          <input type="email" id="email" required placeholder="" />
+          <label for="email">Email</label>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="code" required placeholder="" />
+          <label for="code">Invitation Code</label>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="reg-username" required placeholder="" />
+          <label for="username">Username</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="reg-password" required placeholder="" />
+          <label for="password">Password</label>
+        </div>
+
+        <ul class="password-criteria">
+          <li id="length" class="invalid"> At least 8 characters</li>
+          <li id="uppercase" class="invalid"> One uppercase letter</li>
+          <li id="lowercase" class="invalid"> One lowercase letter</li>
+          <li id="number" class="invalid"> One number</li>
+          <li id="special" class="invalid"> Special Character</li>
+        </ul>
+
+        <button onclick="registerUser(event)" id="reg-btn">Register</button>
+      </form>
+    </div>
+
+    <div class="login-container" style="display: none">
+      <form class="login-form">
+        <h2>Welcome Back</h2>
+
+        <div class="input-group">
+          <input type="text" required id="username" placeholder="" />
+          <label for="username">Username</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" required id="password" placeholder="" />
+          <label for="password">Password</label>
+        </div>
+
+        <button id="reg-btn" type="submit" onclick="authenticate(event)">Login</button>
+
+        <p class="signup-link">
+          Don't have an account?
+          <a onclick="showOnly('reg-container')"> Register</a>
+        </p>
+      </form>
+    </div>
+
+    <div id="explorer-container" style="display: none">
+      <div id="toolbar">
+        <div id="current-path">Current Path: /</div>
+        <button class="nav-up" onclick="navigateUp()">Go Up</button>
+      </div>
+      <div id="file-list">Loading...</div>
+      <br />
+      <div id="progress-container" style="display: none">
+        <progress
+          id="uploadProgress"
+          value="0"
+          max="100"
+          style="width: 300px; height: 20px"
+        ></progress>
+        Uploading ...
+      </div>
+
+      <div id="toolbar">
+        <input
+          type="file"
+          id="file-input"
+          style="display: none"
+          onchange="handleUpload()"
+          multiple
+        />
+        <button
+          class="upload-btn"
+          onclick="document.getElementById('file-input').click()"
+        >
+          <i class="fas fa-cloud-upload-alt"></i> Upload File
+        </button>
+        <button class="new-folder-btn" onclick="createNewFolder()">
+          <i class="fas fa-folder-plus"></i> New Folder
+        </button>
+      </div>
+    </div>
+    <script src="{{url_for('static', filename='app.js')}}"></script>
+  </body>
+</html>

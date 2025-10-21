@@ -1,0 +1,5 @@
+db/*
+db/!.keep
+venv/
+.env
+__pycache__
